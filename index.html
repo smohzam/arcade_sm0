@@ -1,138 +1,208 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title> Smo's Arcade </title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smo's Arcade</title>
 
-<style type="text/css">
-.arcade {
-          width: 100%;
-          display: flex;
-          padding-left: 3 px;
-          align-items: center;
-          float: left
-        }
-.arcade img {
-          float: left;
-          width: 100 px;
-          height: 100 px;
-          object-fit: scale-down;
-          align-items: center;
-        }
-.arcadechild {width:100%;
-}
-.arcade_machine {
-          opacity: 0.5;
-          transform: rotate(-1deg);
-          position: fixed;
-          z-index: -1;
-}
-h1 {
-          font-size: 72px;  
-          font-family: 'Early Gameboy Regular', sans-serif; 
-          color: #004f62;
-          text-shadow: 0 0 25px #00ffff;
-}
-h2 {
-          font-size: 28px;
-}
-@font-face {
-          font-family: 'Early Gameboy Regular';
-          src = url('Early_GameBoy.ttf')format('ttf')';
-}
-</style>
+  <style>
+    @font-face {
+      font-family: 'Early Gameboy';
+      src: url('Early_GameBoy.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    :root {
+      --bg-fallback: #07161b;
+      --panel: rgba(4, 20, 26, 0.72);
+      --panel-hover: rgba(6, 36, 46, 0.85);
+      --neon: #00ffff;
+      --title: #004f62;
+      --text: #ffffff;
+      --radius: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Early Gameboy', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg-fallback) url('bg.jpg') center / cover fixed no-repeat;
+    }
+
+    /* Decorative arcade cabinet sits behind everything */
+    .arcade-machine {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.5;
+      transform: rotate(-1deg);
+    }
+    .arcade-machine img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    /* Header */
+    .site-header {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 2rem;
+      text-align: center;
+    }
+    .site-header h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2.5rem, 9vw, 4.5rem);
+      line-height: 1.1;
+      color: var(--title);
+      text-shadow: 0 0 25px var(--neon);
+    }
+    .site-header p {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color:var(--bg-fallback);
+      line-height: 1.4;
+    }
+
+    /* Game grid */
+    .games {
+      list-style: none;
+      margin: 0 auto;
+      padding: 0 1.25rem 4rem;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      height: 100%;
+      padding: 1rem;
+      background: var(--panel);
+      border: 1px solid rgba(0, 255, 255, 0.25);
+      border-radius: var(--radius);
+      color: inherit;
+      text-decoration: none;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .game-card:hover,
+    .game-card:focus-visible {
+      background: var(--panel-hover);
+      border-color: var(--neon);
+      box-shadow: 0 0 18px rgba(0, 255, 255, 0.35);
+    }
+    .game-card:focus-visible {
+      outline: 2px solid var(--neon);
+      outline-offset: 3px;
+    }
+
+    .game-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+    }
+    .game-card span {
+      font-size: 1.15rem;
+      line-height: 1.25;
+    }
+
+    
+  </style>
 </head>
 
-<body style="background-image: url('bg.jpg'); background-size: cover;">
+<body>
+  <header class="site-header">
+    <h1>Smo's Arcade</h1>
+    <p><b>These are the game projects I've worked on over the past couple of years.</b></p>
+  </header>
 
-<br>
-<center> <h1> Smo's Arcade </h1> </center>
-<center> <h2> These are the Game Projects that I have worked on over the past couple of years. </h2>
+  <main>
+    <ul class="games">
+      <li>
+        <a class="game-card" href="https://lgriddergm.itch.io/last-shot?secret=oAvoUjcxSxf0zla3XI6jtPEThSI" target="_blank" rel="noopener">
+          <img src="final_shot.png" alt="Final Shot cover art">
+          <span>Final Shot</span>
+        </a>
+      </li>
+      <li>
+        <a class="game-card" href="https://docs.google.com/presentation/d/1xjl8sszRL7oxFXYu29UFHuwPFM9FSRQChsRwx15JQ-M/edit?usp=sharing" target="_blank" rel="noopener">
+          <img src="fishy.png" alt="Riviera Nights cover art">
+          <span>Riviera Nights</span>
+        </a>
+      </li>
+      <li>
+        <a class="game-card" href="https://jedklika.itch.io/flying-blind" target="_blank" rel="noopener">
+          <img src="flying_blind.png" alt="Flying Blind cover art">
+          <span>Flying Blind</span>
+        </a>
+      </li>
+      <li>
+        <a class="game-card" href="https://jedklika.itch.io/lost-redemption" target="_blank" rel="noopener">
+          <img src="lost_redemption.png" alt="Lost Redemption cover art">
+          <span>Lost Redemption</span>
+        </a>
+      </li>
+      <li>
+        <a class="game-card" href="https://multidream.itch.io/san-fran-rush-deliveries" target="_blank" rel="noopener">
+          <img src="san_fran_delivers.png" alt="San Fran Rush Delivers cover art">
+          <span>San Fran Rush Delivers</span>
+        </a>
+      </li>
+      <li>
+        <a class="game-card" href="https://github.com/aimbesi1/gastropoda" target="_blank" rel="noopener">
+          <img src="gastropoda.png" alt="Gastropoda cover art">
+          <span>Gastropoda</span>
+        </a>
+      </li>
+      <li>
+        <a class="game-card" href="https://chrishancock475.itch.io/heavens-fall" target="_blank" rel="noopener">
+          <img src="heavensfall.png" alt="Heaven's Fall cover art">
+          <span>Heaven's Fall</span>
+        </a>
+      </li>
+      <li>
+        <a class="game-card" href="https://poyomain.itch.io/reversion" target="_blank" rel="noopener">
+          <img src="Albert.png" alt="Reversion cover art">
+          <span>Reversion</span>
+        </a>
+      </li>
+      <li>
+        <a class="game-card" href="https://agreene5.itch.io/grincho-mode" target="_blank" rel="noopener">
+          <img src="grincho_mode.png" alt="Grincho Mode cover art">
+          <span>Grincho Mode</span>
+        </a>
+      </li>
+      <li>
+        <a class="game-card" href="https://agreene5.itch.io/whatthebug" target="_blank" rel="noopener">
+          <img src="whatthebug.png" alt="What The Bug cover art">
+          <span>What The Bug</span>
+        </a>
+      </li>
+      <li>
+        <a class="game-card" href="https://docs.google.com/presentation/d/1xjl8sszRL7oxFXYu29UFHuwPFM9FSRQChsRwx15JQ-M/edit?usp=sharing" target="_blank" rel="noopener">
+          <img src="joe.png" alt="Joe's World cover art">
+          <span>Joe's World</span>
+        </a>
+      </li>
+    </ul>
+  </main>
 
-<div class="arcade">
-<a href="https://lgriddergm.itch.io/last-shot?secret=oAvoUjcxSxf0zla3XI6jtPEThSI">
-    <div class="arcadechild">
-    <figure>
-    <img src="final_shot.png">  
-    <center> <figcaption> <h2> <font color="white"> Final Shot </font></h2></figcaption> </center>
-    </figure></div></a>
-
-<a href="https://docs.google.com/presentation/d/1xjl8sszRL7oxFXYu29UFHuwPFM9FSRQChsRwx15JQ-M/edit?usp=sharing">
-    <div class="arcadechild"> 
-    <figure>
-    <img src="fishy.png">
-    <center> <figcaption> <h2> <font color="white"> Riviera Nights </font></h2></figcaption> </center>
-    </figure></div></a> 
-
-<a href="https://jedklika.itch.io/flying-blind">
-    <div class="arcadechild"> 
-    <figure>
-    <img src="flying_blind.png">
-    <center> <figcaption> <h2> <font color="white"> Flying Blind </font></h2></figcaption> </center>
-    </figure></div></a> 
-
-<a href="https://jedklika.itch.io/lost-redemption">
-    <div class="arcadechild"> 
-    <figure>
-    <img src="lost_redemption.png"> 
-    <center> <figcaption> <h2> <font color="white"> Lost Redemption </font></h2></figcaption> </center>
-    </figure></div></a> 
-
-<a href="https://multidream.itch.io/san-fran-rush-deliveries">
-    <div class="arcadechild"> 
-    <figure>
-    <img src="san_fran_delivers.png">
-    <center> <figcaption> <h2> <font color="white"> San Fran Rush Delivers </font></h2></figcaption> </center>
-    </figure></div></a> 
-
-<a href="https:github.com/aimbesi1/gastropoda">
-    <div class="arcadechild"> 
-    <figure>
-    <img src="gastropoda.png">
-    <center> <figcaption> <h2> <font color="white"> Gastropoda </font></h2></figcaption> </center>
-    </figure></div></a> 
-
-<a href="https://chrishancock475.itch.io/heavens-fall">
-    <div class="arcadechild"> 
-    <figure>
-    <img src="heavensfall.png">
-    <center> <figcaption> <h2> <font color="white"> Heaven's Fall </font></h2></figcaption> </center>
-    </figure></div></a> 
-
-<a href="https://poyomain.itch.io/reversion">
-    <div class="arcadechild"> 
-    <figure>
-    <img src="Albert.png">
-    <center> <figcaption> <h2> <font color="white"> Reversion </font></h2></figcaption> </center>
-    </figure></div></a> 
-
-<a href="https://agreene5.itch.io/grincho-mode">
-    <div class="arcadechild"> 
-    <figure>
-    <img src="grincho_mode.png">
-    <center> <figcaption> <h2> <font color="white"> Grincho Mode </font></h2></figcaption> </center>
-    </figure></div></a> 
-
-<a href="https://agreene5.itch.io/whatthebug">
-    <div class="arcadechild"> 
-    <figure>
-    <img src="whatthebug.png">
-    <center> <figcaption> <h2> <font color="white"> What The Bug </font></h2></figcaption> </center>
-    </figure></div></a> 
-
-<a href="https://docs.google.com/presentation/d/1xjl8sszRL7oxFXYu29UFHuwPFM9FSRQChsRwx15JQ-M/edit?usp=sharing">
-    <div class="arcadechild"> 
-    <figure>
-    <img src="joe.png">
-    <center> <figcaption> <h2> <font color="white"> Joe's World </font></h2></figcaption> </center>
-    </figure></div></a> 
-
-</div>
-
-<div class="arcade_machine">
-
-<img src="arcade_machine.png">
-
-</div>
-
+  <div class="arcade-machine" aria-hidden="true">
+    <img src="arcade_machine.png" alt="">
+  </div>
 </body>
 </html>
-
